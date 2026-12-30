@@ -8,7 +8,7 @@ Schema changes and historical import utilities are retained under
 `var_cvar/development_files/`. Some scripts there describe earlier schemas;
 check their comments and prerequisites before running them against a database.
 
-Run the local Flask app from `var_cvar_project` with `python run_web.py`. Reports are saved in `var_cvar/risk_reports/`.
+Run the local Flask app from `var_cvar_project_2` with `python run_web.py`. Reports are saved in `var_cvar/risk_reports/`.
 Analytics reads the selected portfolio's prices directly from PostgreSQL into memory;
 `transitory/prices.csv` is no longer part of normal processing.
 
