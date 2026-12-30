@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<hr class="section-line">
+<h2 class="section-title">Portfolio NAV Data ({{ rows|length }})</h2>
+<div class="panel">
+  <table class="grid-table">
+    <tr><th>ID</th><th>Portfolio</th><th>NAV Date</th><th>Total Assets</th><th>Liabilities</th><th>Action</th></tr>
+    {% for r in rows %}
+    <tr>
+      <td>{{ r.id }}</td>
+      <td>{{ r.portfolio_name }}</td>
+      <td>{{ r.nav_date }}</td>
+      <td>{{ "{:,.2f}".format((r.total_assets_euros_pc or 0)|float) }}</td>
+      <td>{{ "{:,.2f}".format((r.liabilities_pc or 0)|float) }}</td>
+      <td class="actions">
+        <a class="icon-link" href="{{ url_for('admin.nav_data_edit', row_id=r.id) }}" title="Edit">✎</a>
+        <a class="icon-link delete" href="{{ url_for('admin.nav_data_delete', row_id=r.id) }}" title="Delete">🗑</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+  <div class="btn-row">
+    <a class="btn" href="{{ url_for('admin.nav_data_new') }}">Add NAV Row</a>
+  </div>
+</div>
+{% endblock %}

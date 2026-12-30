@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+<hr class="section-line">
+<h2 class="section-title">Normality Analysis PDF</h2>
+<div class="panel form-shell">
+  <p>Generate the historical-versus-normal comparison for a portfolio or one of its securities. The PDF includes the ODS measures and two standardized-return density curves: empirical and standard normal.</p>
+  <form method="post">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+    <div class="form-grid">
+      <label>Portfolio</label>
+      <select id="normality-portfolio" name="portfolio_id" required>
+        {% for p in portfolios %}
+        <option value="{{ p.id }}" {% if selected_portfolio_id == p.id %}selected{% endif %}>{{ p.portfolio_name }}</option>
+        {% endfor %}
+      </select>
+      <label>Analysis subject</label>
+      <select id="normality-subject" name="subject" required></select>
+      <label>Valuation date</label>
+      <input type="date" name="valuation_date" value="{{ selected_valuation_date or '' }}" required>
+    </div>
+    <div class="btn-row"><button type="submit">Generate PDF</button></div>
+  </form>
+</div>
+<script>
+  const normalitySecurities = {{ security_map | tojson }};
+  const selectedSubject = {{ selected_subject | tojson }};
+  const portfolioSelect = document.getElementById('normality-portfolio');
+  const subjectSelect = document.getElementById('normality-subject');
+  function populateSubjects() {
+    const previous = subjectSelect.value || selectedSubject;
+    subjectSelect.replaceChildren(new Option('Portfolio', 'portfolio'));
+    for (const security of (normalitySecurities[portfolioSelect.value] || [])) {
+      subjectSelect.add(new Option(`${security.code} - ${security.name}`, security.code));
+    }
+    subjectSelect.value = [...subjectSelect.options].some(option => option.value === previous) ? previous : 'portfolio';
+  }
+  portfolioSelect.addEventListener('change', populateSubjects);
+  populateSubjects();
+</script>
+{% endblock %}

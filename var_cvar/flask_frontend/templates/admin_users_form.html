@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+<hr class="section-line">
+<h2 class="section-title">{% if mode == 'new' %}Add User{% else %}Edit User{% endif %}</h2>
+<div class="panel form-shell">
+  <form method="post">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+    <div class="form-grid">
+      <label>Username</label>
+      <input name="name" value="{{ user.name if user else '' }}" required>
+
+      <label>Password{% if mode == 'edit' %} (leave blank to keep){% endif %}</label>
+      <input type="password" name="password" {% if mode == 'new' %}required{% endif %}>
+
+      <label>Role</label>
+      <select name="role">
+        <option value="basic" {% if user and user.role == 'basic' %}selected{% endif %}>Basic (read assigned portfolios)</option>
+        <option value="standard" {% if user and user.role == 'standard' %}selected{% endif %}>Standard (read and run analytics)</option>
+        <option value="admin" {% if user and user.role == 'admin' %}selected{% endif %}>admin</option>
+      </select>
+
+      <label>Accessible portfolios</label>
+      <div class="portfolio-pick">
+        {% for p in portfolios %}
+        <label class="portfolio-item">
+          <input type="checkbox" name="portfolio_ids" value="{{ p.id }}" {% if p.id in selected %}checked{% endif %}>
+          <span>{{ p.portfolio_name }}</span>
+        </label>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="btn-row">
+      <button type="submit">Save</button>
+      <a class="btn" href="{{ url_for('admin.users') }}">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<hr class="section-line">
+<h2 class="section-title">Import Risk-Free Rates</h2>
+<div class="panel form-shell">
+  <p>Upload UTF-8 CSV with these columns: <code>kind,code,date,value</code>.</p>
+  <p>Use <code>risk_free_rate</code> as <code>kind</code>, an ISO currency code such as <code>USD</code>, and the annual rate as a decimal. Use <strong>Portfolio price import</strong> for manual prices and cash.</p>
+  <pre>kind,code,date,value
+risk_free_rate,USD,2026-01-02,0.045</pre>
+  <form method="post" enctype="multipart/form-data">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+    <input type="file" name="market_data_file" accept=".csv,text/csv" required>
+    <div class="btn-row"><button type="submit">Import CSV</button></div>
+  </form>
+</div>
+{% endblock %}

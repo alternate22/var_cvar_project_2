@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<hr class="section-line">
+<h2 class="section-title">Dashboard</h2>
+<div class="panel">
+  <p><strong>User:</strong> {{ g.user.name }} ({{ g.user.role }})</p>
+  <h3>Accessible Portfolios</h3>
+  <table class="grid-table">
+    <tr><th>ID</th><th>Portfolio</th></tr>
+    {% for p in portfolios %}
+    <tr><td>{{ p.id }}</td><td>{{ p.portfolio_name }}</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

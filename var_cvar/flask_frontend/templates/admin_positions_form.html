@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block content %}
+<hr class="section-line">
+<h2 class="section-title">{% if mode == 'new' %}Add Position{% else %}Edit Position{% endif %}</h2>
+<div class="panel form-shell">
+  <form method="post">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+    <div class="form-grid">
+      <label>Portfolio</label>
+      <select name="portfolio_id" required>
+        {% for p in portfolios %}
+        <option value="{{ p.id }}" {% if row and p.id|string == row.portfolio_id|string %}selected{% endif %}>{{ p.portfolio_name }} ({{ p.id }})</option>
+        {% endfor %}
+      </select>
+
+      <label>Security</label>
+      <select name="security_id" required>
+        {% for s in securities %}
+        <option value="{{ s.id }}" {% if row and s.id|string == row.security_id|string %}selected{% endif %}>{{ s.code }} ({{ s.id }})</option>
+        {% endfor %}
+      </select>
+
+      <label>Date</label>
+      <input type="date" name="date" value="{{ row.date if row else '' }}" required>
+
+      <label>Units</label>
+      <input name="nbr_lots" value="{{ row.nbr_lots if row else '' }}" required>
+
+      <label>Long/Short</label>
+      <select name="long_short" required>
+        <option value="1" {% if row and row.long_short|string == '1' %}selected{% endif %}>1 (Long)</option>
+        <option value="0" {% if row and row.long_short|string == '0' %}selected{% endif %}>0 (Short)</option>
+      </select>
+    </div>
+    <div class="btn-row">
+      <button type="submit">Save</button>
+      <a class="btn" href="{{ url_for('admin.positions') }}">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

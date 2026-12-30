@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<hr class="section-line">
+<h2 class="section-title">Import Positions CSV</h2>
+<div class="panel form-shell">
+  <form method="post" enctype="multipart/form-data">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+    <div class="form-grid">
+      <label>CSV file</label>
+      <input type="file" name="positions_file" accept=".csv" required>
+    </div>
+
+    <div class="btn-row" style="justify-content:flex-start; margin-top: 10px;">
+      <button type="button" class="icon-link" id="positions-format-help" title="CSV format help">i</button>
+      <div id="positions-format-box" class="panel" style="display:none; margin:0; padding:10px; max-width:520px;">
+        <strong>CSV format (comma separated)</strong><br>
+        Recommended header (exact order):<br>
+        <code>portfolio_name,security_code,date,units,long_short</code><br>
+        Legacy ID header also supported:<br>
+        <code>portfolio_id,security_id,date,nbr_lots,long_short</code><br>
+        Date format: <code>yyyy-mm-dd</code><br>
+        long_short: <code>1</code> (long) or <code>0</code> (short)
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button type="submit">Import</button>
+      <a class="btn" href="{{ url_for('admin.positions') }}">Back</a>
+    </div>
+  </form>
+</div>
+<script src="{{ url_for('static', filename='js/admin_positions_import.js') }}"></script>
+{% endblock %}

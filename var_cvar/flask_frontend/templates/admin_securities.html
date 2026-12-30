@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<hr class="section-line">
+<h2 class="section-title">Securities ({{ rows|length }})</h2>
+<div class="panel">
+  <div class="btn-row">
+    <a class="btn" href="{{ url_for('admin.securities_new') }}">Add Security</a>
+  </div>
+  <table class="grid-table">
+    <tr><th>ID</th><th>Code</th><th>Asset class</th><th>Name</th><th>Price source</th><th>Yahoo symbol</th><th>Currency</th><th>Action</th></tr>
+    {% for r in rows %}
+    <tr>
+      <td>{{ r.id }}</td>
+      <td>{{ r.code }}</td>
+      <td>{{ r.asset_class }}</td>
+      <td>{{ r.security_name }}</td>
+      <td>{{ r.price_source }}</td>
+      <td>{{ r.provider_symbol or r.code }}</td>
+      <td>{{ r.currency_name or '-' }}</td>
+      <td class="actions">
+        <a class="icon-link" href="{{ url_for('admin.securities_edit', security_id=r.id) }}" title="Edit">✎</a>
+        <a class="icon-link delete" href="{{ url_for('admin.securities_delete', security_id=r.id) }}" title="Delete">🗑</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

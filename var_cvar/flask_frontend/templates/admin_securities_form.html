@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+<hr class="section-line">
+<h2 class="section-title">{% if mode == 'new' %}Add Security{% else %}Edit Security{% endif %}</h2>
+<div class="panel form-shell">
+  <form method="post">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+    <div class="form-grid">
+      <label>Parameters valid from</label>
+      <input type="date" name="effective_from" value="{{ row.effective_from.isoformat() if row and row.effective_from else today }}" required>
+
+      <label>Code</label>
+      <input name="code" value="{{ row.code if row else '' }}" placeholder="AAPL" required>
+
+      <label>Security name</label>
+      <input name="security_name" value="{{ row.security_name if row else '' }}">
+
+      <label>Yahoo symbol</label>
+      <input name="provider_symbol" value="{{ row.provider_symbol if row and row.provider_symbol else '' }}" placeholder="Leave blank to use code">
+
+      <label>Asset class</label>
+      <select name="asset_class">
+        {% for cls in ['stock', 'bond', 'future', 'benchmark', 'other'] %}
+        <option value="{{ cls }}" {% if row and row.asset_class == cls %}selected{% endif %}>{{ cls|title }}</option>
+        {% endfor %}
+      </select>
+
+      <label>Price source</label>
+      <select name="price_source">
+        <option value="provider" {% if not row or row.price_source != 'manual' %}selected{% endif %}>Market data provider</option>
+        <option value="manual" {% if row and row.price_source == 'manual' %}selected{% endif %}>Manual import</option>
+      </select>
+
+      <label>Currency</label>
+      <select name="currency_id" id="currency_id">
+        <option value="">Select currency</option>
+        {% for c in currencies %}
+        <option value="{{ c.id }}" {% if row and c.id == row.currency_id %}selected{% endif %}>{{ c.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="btn-row">
+      <button type="submit">Save</button>
+      <a class="btn" href="{{ url_for('admin.securities') }}">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

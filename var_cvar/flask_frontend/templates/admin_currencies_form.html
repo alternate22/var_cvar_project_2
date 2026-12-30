@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<hr class="section-line">
+<h2 class="section-title">{% if mode == 'new' %}Add Currency{% else %}Edit Currency{% endif %}</h2>
+<div class="panel form-shell">
+  <form method="post">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+    <div class="form-grid">
+      <label>Name (ISO)</label>
+      <input name="name" value="{{ row.name if row else '' }}" placeholder="EUR" required>
+
+      <label>Country</label>
+      <input name="country" value="{{ row.country if row else '' }}" required>
+    </div>
+    <div class="btn-row">
+      <button type="submit">Save</button>
+      <a class="btn" href="{{ url_for('admin.currencies') }}">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

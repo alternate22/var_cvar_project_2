@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<hr class="section-line">
+<h2 class="section-title">Users ({{ users|length }})</h2>
+<div class="panel">
+  <table class="grid-table">
+    <tr><th>ID</th><th>Name</th><th>Role</th><th>Portfolios</th><th>Action</th></tr>
+    {% for u in users %}
+    <tr>
+      <td>{{ u.id }}</td>
+      <td>{{ u.name }}</td>
+      <td>{{ {'admin': 'Admin', 'standard': 'Standard', 'basic': 'Basic'}.get(u.role, u.role) }}</td>
+      <td>{{ assignments.get(u.id, [])|length }}</td>
+      <td class="actions">
+        <a class="icon-link" href="{{ url_for('admin.users_edit', user_id=u.id) }}" title="Edit">✎</a>
+        <a class="icon-link delete" href="{{ url_for('admin.users_delete', user_id=u.id) }}" title="Delete">🗑</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+  <div class="btn-row">
+    <a class="btn" href="{{ url_for('admin.users_new') }}">Add User</a>
+  </div>
+</div>
+{% endblock %}

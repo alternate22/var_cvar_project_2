@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<hr class="section-line">
+<h2 class="section-title">Positions ({{ rows|length }})</h2>
+<div class="panel">
+  <div class="btn-row">
+    <a class="btn" href="{{ url_for('admin.positions_new') }}">Add Position</a>
+    <a class="btn" href="{{ url_for('admin.positions_import') }}">Import CSV</a>
+  </div>
+  <table class="grid-table">
+    <tr>
+      <th>ID</th><th>Portfolio</th><th>Security</th><th>Date</th><th>Units</th><th>Long/Short</th><th>Action</th>
+    </tr>
+    {% for r in rows %}
+    <tr>
+      <td>{{ r.id }}</td>
+      <td>{{ r.portfolio_name }}</td>
+      <td>{{ r.security_code }} ({{ r.security_id }})</td>
+      <td>{{ r.date }}</td>
+      <td>{{ r.nbr_lots }}</td>
+      <td>{{ r.long_short }}</td>
+      <td class="actions">
+        <a class="icon-link" href="{{ url_for('admin.positions_edit', position_id=r.id) }}" title="Edit">✎</a>
+        <a class="icon-link delete" href="{{ url_for('admin.positions_delete', position_id=r.id) }}" title="Delete">🗑</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

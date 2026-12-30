@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<hr class="section-line">
+<h2 class="section-title">Delete price observation</h2>
+<div class="panel form-shell">
+  <p>Delete the observation for <strong>{{ row.code }} — {{ row.security_name }}</strong> on <strong>{{ row.date }}</strong>?</p>
+  <p>Closing price: {{ row.closing_price }}.</p>
+  <p>This price is shared by all portfolios using this security. Linked portfolios: {{ portfolios|join(', ') if portfolios else 'None' }}.</p>
+  <form method="post">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="original_date" value="{{ row.date }}">
+    <input type="hidden" name="original_price" value="{{ row.closing_price }}">
+    <div class="btn-row"><button type="submit">Delete observation</button>
+      <a class="btn" href="{{ url_for('admin.price_observations', security_id=row.security_id) }}">Cancel</a></div>
+  </form>
+</div>
+{% endblock %}

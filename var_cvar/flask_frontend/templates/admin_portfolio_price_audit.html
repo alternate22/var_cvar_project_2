@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<hr class="section-line">
+<h2 class="section-title">Export Price Audit CSV</h2>
+<div class="panel form-shell">
+  <p>The download contains the portfolio's security prices, its effective daily cash amount, and its effective benchmark price for the selected range. It is read-only audit data sourced from PostgreSQL.</p>
+  <form method="post">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+    <div class="form-grid">
+      <label>Portfolio</label>
+      <select name="portfolio_id" required>
+        {% for portfolio in portfolios %}
+        <option value="{{ portfolio.id }}">{{ portfolio.portfolio_name }}</option>
+        {% endfor %}
+      </select>
+      <label>Start date</label><input type="date" name="start_date" required>
+      <label>End date</label><input type="date" name="end_date" required>
+    </div>
+    <div class="btn-row"><button type="submit">Download CSV</button></div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<hr class="section-line">
+<h2 class="section-title">Portfolio Cash Balances ({{ rows|length }})</h2>
+<div class="panel">
+  <div class="btn-row"><a class="btn" href="{{ url_for('admin.cash_balances_new') }}">Add Cash Balance</a></div>
+  <p>Each row records the portfolio's cash amount in its portfolio currency on that date.</p>
+  <table class="grid-table">
+    <tr><th>ID</th><th>Portfolio</th><th>Date</th><th>Amount</th><th>Actions</th></tr>
+    {% for r in rows %}
+    <tr>
+      <td>{{ r.id }}</td><td>{{ r.portfolio_name }}</td><td>{{ r.date }}</td><td>{{ r.amount }}</td>
+      <td class="actions">
+        <a class="icon-link" href="{{ url_for('admin.cash_balances_edit', balance_id=r.id) }}" title="Edit">✎</a>
+        <a class="icon-link delete" href="{{ url_for('admin.cash_balances_delete', balance_id=r.id) }}" title="Delete">🗑</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

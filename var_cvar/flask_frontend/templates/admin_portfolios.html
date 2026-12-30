@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<hr class="section-line">
+<h2 class="section-title">Portfolios ({{ rows|length }})</h2>
+<div class="panel">
+  <table class="grid-table">
+    <tr>
+      <th>ID</th><th>Name</th><th>Currency</th><th>Benchmark</th><th>Action</th>
+    </tr>
+    {% for r in rows %}
+    <tr>
+      <td>{{ r.id }}</td>
+      <td>{{ r.portfolio_name }}</td>
+      <td>{{ r.currency_name }}</td>
+      <td>{{ r.benchmark_code or '—' }}</td>
+      <td class="actions">
+        <a class="icon-link" href="{{ url_for('admin.portfolios_edit', portfolio_id=r.id) }}" title="Edit">✎</a>
+        <a class="icon-link delete" href="{{ url_for('admin.portfolios_delete', portfolio_id=r.id) }}" title="Delete">🗑</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+  <div class="btn-row">
+    <a class="btn" href="{{ url_for('admin.portfolios_new') }}">Add Portfolio</a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+<hr class="section-line">
+<h2 class="section-title">Import Manual Portfolio Prices and Cash</h2>
+<div class="panel form-shell">
+  <p>Upload one UTF-8 CSV for one portfolio. Each row is one date and must contain its cash amount plus every manual security price for that portfolio. Missing valuation-date records are created for imported dates; positions are not changed.</p>
+  <p>Cash is stored directly in the portfolio currency. Each security has one closing price per date.</p>
+  <form method="post" enctype="multipart/form-data">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+    <div class="form-grid">
+      <label>Portfolio</label>
+      <select name="portfolio_id" required>
+        {% for portfolio in portfolios %}
+        <option value="{{ portfolio.id }}">{{ portfolio.portfolio_name }}</option>
+        {% endfor %}
+      </select>
+      <label>CSV file</label>
+      <input type="file" name="portfolio_data_file" accept=".csv,text/csv" required>
+    </div>
+    <div class="btn-row"><button type="submit">Import CSV</button></div>
+  </form>
+</div>
+
+<div class="panel">
+  <h3>Required CSV structure</h3>
+  <p>The first two columns are always <code>date,cash</code>. Dates use <code>YYYY-MM-DD</code>; cash may be negative; every security price must be positive.</p>
+  {% for schema in schemas %}
+  <p>
+    <strong>{{ schema.portfolio_name }}</strong><br>
+    <code>{{ schema.header }}</code><br>
+    <a class="btn" href="{{ url_for('admin.portfolio_data_template', portfolio_id=schema.portfolio_id) }}">Download template</a>
+  </p>
+  {% endfor %}
+  <pre>date,cash,Dubai,Kiruna,Miami,Zurich
+2026-11-27,100000,701.22,249.85,742.11,553.04
+2026-11-30,100000,705.18,250.31,745.66,556.10</pre>
+</div>
+{% endblock %}

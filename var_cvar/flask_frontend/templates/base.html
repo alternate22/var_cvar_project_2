@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VaR Portfolio Risk Analysis</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand-block">
+      <a class="brand-mark" href="{{ url_for('index') }}" title="Home">
+        <span class="ring"></span>
+        <span class="ring ring-2"></span>
+        <span class="core">FX</span>
+      </a>
+      <h1>VaR Portfolio Risk Analysis</h1>
+    </div>
+    {% if g.user %}
+    <nav class="menu-bar">
+      <a href="{{ url_for('index') }}">Home</a>
+      {% if g.user.role != 'basic' %}<a href="{{ url_for('analytics.run') }}">Run</a>{% endif %}
+      {% if g.user.role != 'basic' %}<a href="{{ url_for('analytics.performance_chart') }}">Performance chart</a>{% endif %}
+      {% if g.user.role != 'basic' %}<a href="{{ url_for('analytics.normality_analysis') }}">Normality analysis</a>{% endif %}
+      <a href="{{ url_for('analytics.reports') }}">Reports</a>
+      {% if g.user.role == 'admin' %}
+      <a href="{{ url_for('admin.users') }}">Users</a>
+      <a href="{{ url_for('admin.currencies') }}">Currencies</a>
+      <a href="{{ url_for('admin.portfolios') }}">Portfolios</a>
+      <a href="{{ url_for('admin.securities') }}">Securities</a>
+      <a href="{{ url_for('admin.positions') }}">Positions</a>
+      <a href="{{ url_for('admin.cash_balances') }}">Cash Balances</a>
+      <a href="{{ url_for('admin.portfolio_data_import') }}">Portfolio price import</a>
+      <a href="{{ url_for('admin.price_observations') }}">Repair prices</a>
+      <a href="{{ url_for('admin.portfolio_price_audit') }}">Price audit CSV</a>
+      <a href="{{ url_for('admin.allocations_import') }}">Target allocations</a>
+      <a href="{{ url_for('admin.market_data_import') }}">Risk-free rate import</a>
+      <a href="{{ url_for('admin.security_terms') }}">Security Terms</a>
+      <a href="{{ url_for('admin.nav_data') }}">NAV Data</a>
+      <a href="{{ url_for('admin.valuation_inputs') }}">Valuation Inputs</a>
+      {% endif %}
+      <a href="{{ url_for('auth.logout') }}">Logout</a>
+    </nav>
+    {% endif %}
+  </header>
+
+  <main class="page-wrap">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="flash flash-{{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

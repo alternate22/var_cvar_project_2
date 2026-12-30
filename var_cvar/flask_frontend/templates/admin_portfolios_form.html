@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+<hr class="section-line">
+<h2 class="section-title">{% if mode == 'new' %}Add Portfolio{% else %}Edit Portfolio{% endif %}</h2>
+<div class="panel form-shell">
+  <form method="post">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+    <div class="form-grid">
+      <label>Portfolio name</label>
+      <input name="portfolio_name" value="{{ row.portfolio_name if row else '' }}" required>
+
+      <label>Currency</label>
+      <select name="currency_id" required>
+        {% for c in currencies %}
+        <option value="{{ c.id }}" {% if row and c.id == row.currency_id %}selected{% endif %}>{{ c.name }}</option>
+        {% endfor %}
+      </select>
+
+      <label>Benchmark security</label>
+      <select name="benchmark_security_id">
+        <option value="">No benchmark</option>
+        {% for s in securities %}
+        <option value="{{ s.id }}" {% if row and row.benchmark_security_id and s.id == row.benchmark_security_id %}selected{% endif %}>{{ s.code }} — {{ s.security_name if s.security_name else s.code }}</option>
+        {% endfor %}
+      </select>
+
+      <label>Benchmark valid from</label>
+      <input type="date" name="benchmark_effective_from" value="{{ row.effective_from.isoformat() if row and row.effective_from else today }}" required>
+
+    </div>
+    <div class="btn-row">
+      <button type="submit">Save</button>
+      <a class="btn" href="{{ url_for('admin.portfolios') }}">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

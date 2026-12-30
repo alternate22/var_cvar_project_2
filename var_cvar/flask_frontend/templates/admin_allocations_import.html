@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<hr class="section-line">
+<h2 class="section-title">Import Target Capital Allocations</h2>
+<div class="panel form-shell">
+  <p>These are analysis/backtest allocations, not actual units. Upload UTF-8 CSV with the exact header:</p>
+  <p><code>portfolio_name,security_code,effective_from,target_capital</code></p>
+  <p>Use <code>LIQUIDITY</code> as the security code for the portfolio-level cash allocation.</p>
+  <form method="post" enctype="multipart/form-data">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+    <input type="file" name="allocations_file" accept=".csv,text/csv" required>
+    <div class="btn-row"><button type="submit">Import CSV</button></div>
+  </form>
+</div>
+{% endblock %}

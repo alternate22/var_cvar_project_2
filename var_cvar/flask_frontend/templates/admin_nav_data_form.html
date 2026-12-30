@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<hr class="section-line">
+<h2 class="section-title">{% if mode == 'new' %}Add NAV Row{% else %}Edit NAV Row{% endif %}</h2>
+<div class="panel form-shell">
+  <form method="post">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+    <div class="form-grid">
+      <label>Portfolio</label>
+      <select name="portfolio_id" required>
+        {% for p in portfolios %}
+        <option value="{{ p.id }}" {% if row and p.id == row.portfolio_id %}selected{% endif %}>{{ p.portfolio_name }}</option>
+        {% endfor %}
+      </select>
+
+      <label>NAV date</label>
+      <input type="date" name="nav_date" value="{{ row.nav_date if row else '' }}" required>
+
+      <label>Total assets</label>
+      <input name="total_assets_euros_pc" value="{{ row.total_assets_euros_pc if row else 0 }}">
+
+      <label>Liabilities</label>
+      <input name="liabilities_pc" value="{{ row.liabilities_pc if row else 0 }}">
+    </div>
+    <div class="btn-row">
+      <button type="submit">Save</button>
+      <a class="btn" href="{{ url_for('admin.nav_data') }}">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

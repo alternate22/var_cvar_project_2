@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<hr class="section-line">
+<h2 class="section-title">Reports ({{ files|length }})</h2>
+<div class="panel">
+  <table class="grid-table">
+    <tr><th>File</th>{% if g.user.role == 'admin' %}<th>Delete</th>{% endif %}</tr>
+    {% for f in files %}
+    <tr>
+      <td><a href="{{ url_for('analytics.report_download', name=f) }}" target="_blank" rel="noopener">{{ f }}</a></td>
+      {% if g.user.role == 'admin' %}<td>
+        <form method="post" action="{{ url_for('analytics.report_delete', name=f) }}" class="report-delete-form" data-file-name="{{ f }}">
+          <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+          <button class="icon-link delete" type="submit" title="Delete report">🗑</button>
+        </form>
+      </td>
+      {% endif %}
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+<script src="{{ url_for('static', filename='js/analytics_reports.js') }}"></script>
+{% endblock %}

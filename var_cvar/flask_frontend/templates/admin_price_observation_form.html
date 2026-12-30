@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<hr class="section-line">
+<h2 class="section-title">{{ 'Add' if mode == 'new' else 'Edit' }} price observation</h2>
+<div class="panel form-shell">
+  <p><strong>{{ security.code }}</strong> — {{ security.security_name }}</p>
+  <p>This price is shared by all portfolios using this security. Linked portfolios: {{ portfolios|join(', ') if portfolios else 'None' }}.</p>
+  {% if security.price_source == 'provider' %}<p>A future provider refresh may replace this observation.</p>{% endif %}
+  <form method="post">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+    {% if mode == 'edit' %}
+    <input type="hidden" name="original_date" value="{{ existing.date }}">
+    <input type="hidden" name="original_price" value="{{ existing.closing_price }}">
+    {% endif %}
+    <div class="form-grid">
+      <label for="date">Date</label><input id="date" type="date" name="date" value="{{ row.date or '' }}" required>
+      <label for="price">Closing price</label><input id="price" type="number" step="any" min="0" name="closing_price" value="{{ row.closing_price or '' }}" required>
+    </div>
+    <div class="btn-row"><button type="submit">Save</button>
+      <a class="btn" href="{{ url_for('admin.price_observations', security_id=security.id) }}">Cancel</a></div>
+  </form>
+</div>
+{% endblock %}

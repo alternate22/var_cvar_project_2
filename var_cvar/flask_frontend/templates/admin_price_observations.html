@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<hr class="section-line">
+<h2 class="section-title">Repair security prices</h2>
+<div class="panel">
+  <form method="get" class="form-grid">
+    <label for="security_id">Security</label>
+    <select id="security_id" name="security_id" required>
+      <option value="">Select a security</option>
+      {% for s in securities %}
+      <option value="{{ s.id }}" {% if security and security.id == s.id %}selected{% endif %}>{{ s.code }} — {{ s.security_name }}</option>
+      {% endfor %}
+    </select>
+    <label for="date">Observation date (optional)</label>
+    <input id="date" type="date" name="date" value="{{ selected_date }}">
+    <button type="submit">Find observations</button>
+  </form>
+  {% if security %}
+  <p>Prices are shared by all portfolios using this security. Linked portfolios: {{ portfolios|join(', ') if portfolios else 'None' }}.</p>
+  {% if security.price_source == 'provider' %}<p>This security uses a market data provider; a future refresh may replace a repaired value.</p>{% endif %}
+  <div class="btn-row"><a class="btn" href="{{ url_for('admin.price_observation_new', security_id=security.id, date=selected_date) }}">Add observation</a></div>
+  <p>{% if selected_date %}Matching observation{% else %}Latest 100 observations; use a date to find an older one{% endif %}.</p>
+  <table class="grid-table">
+    <tr><th>Date</th><th>Closing price</th><th>Actions</th></tr>
+    {% for row in rows %}
+    <tr><td>{{ row.date }}</td><td>{{ row.closing_price }}</td>
+      <td class="actions"><a href="{{ url_for('admin.price_observation_edit', price_id=row.id) }}">Edit</a>
+      <a href="{{ url_for('admin.price_observation_delete', price_id=row.id) }}">Delete</a></td></tr>
+    {% else %}<tr><td colspan="3">No observations found.</td></tr>{% endfor %}
+  </table>
+  {% endif %}
+</div>
+{% endblock %}
